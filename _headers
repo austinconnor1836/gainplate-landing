@@ -1,0 +1,14 @@
+# Cloudflare Pages custom headers.
+# Force the AASA file to be served as application/json so iOS accepts it
+# for Universal Link validation. Extensionless files otherwise fall back
+# to application/octet-stream on many CDNs — that fails silently.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
+# Basic hardening. Nothing exotic — no CSP yet (add once we know the exact
+# analytics + partner surfaces we call).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: interest-cohort=()

@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "L6AS5GG2MB.com.gainplate.app",
+        "paths": ["/r/*"]
+      }
+    ]
+  }
+}
