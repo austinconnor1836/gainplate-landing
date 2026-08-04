@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Privacy Policy — Gainplate</title>
+    <meta
+      name="description"
+      content="Gainplate's privacy policy. Local-first iOS meal planner. Nothing individually-identifiable about you is uploaded anywhere."
+    />
+    <meta property="og:title" content="Privacy Policy — Gainplate" />
+    <meta
+      property="og:description"
+      content="Local-first iOS meal planner. Nothing individually-identifiable about you is uploaded anywhere."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://gainplate.app/privacy" />
+    <meta property="og:site_name" content="Gainplate" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0a'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='-apple-system,system-ui,sans-serif' font-weight='900' font-size='60' fill='%23FF6A00'%3EG%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a href="/" class="logo" aria-label="Gainplate home">
+        <span class="logo-mark" aria-hidden="true">G</span>
+        <span class="logo-word">Gainplate</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/enterprise.html" class="nav-link">For retailers</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="legal">
+        <h1>Gainplate Privacy Policy</h1>
+        <div class="legal-meta">
+          <p><strong>Effective date:</strong> 2026-07-29</p>
+          <p><strong>Last updated:</strong> 2026-08-03</p>
+        </div>
+
+        <p>
+          Gainplate ("Gainplate", "we", "us", "the app") is an iOS meal-planning app
+          focused on hitting a daily protein target. This policy explains what data
+          the app touches and what leaves your device.
+        </p>
+
+        <p>
+          The short version: <strong>nothing individually-identifiable about you is
+          uploaded anywhere.</strong> Everything you configure &mdash; body weight, dietary
+          preferences, favorites, cart selections, swipe history, household
+          size &mdash; lives on your iPhone in the app's <code>UserDefaults</code> (or the iOS
+          Keychain, for the optional Claude API key). We do not run servers that
+          receive any of it, and there is no user account to create. The one
+          categorical exception, described in Section 3.5, is that in future
+          releases we may share aggregate, anonymized statistics computed over
+          cohorts of &ge;100 users with grocery retailer partners so those partners
+          can see the routing / fulfillment performance of the Gainplate user
+          base. Individual user data never enters those aggregates in an
+          identifiable form, and a single opt-out toggle in Profile &rarr; App &rarr;
+          Analytics excludes your device from all outbound data collection.
+        </p>
+
+        <p>
+          Gainplate is developed and operated by Austin Connor, an individual
+          solo developer, not an incorporated entity. All references to "we" in
+          this document mean that individual.
+        </p>
+
+        <hr />
+
+        <h2>1. Data we collect and store on your device</h2>
+
+        <p>
+          The following are stored <strong>locally on the iPhone the app is installed
+          on</strong>, in <code>UserDefaults</code> (or the iOS Keychain where noted). They stay
+          on-device &mdash; they never leave your phone unless you explicitly export
+          them (e.g. by sharing a screenshot) or unless a specific outbound
+          feature described in Section 2 requires them for a single request:
+        </p>
+
+        <ul>
+          <li><strong>Body weight and protein multiplier.</strong> Used to compute the daily protein target displayed on the Today tab.</li>
+          <li><strong>Dietary exclusions and preferred cuisines.</strong> Used to filter recipes in Browse and to influence AI-recipe generation prompts.</li>
+          <li><strong>Cook-time preference.</strong> Sets Browse defaults.</li>
+          <li><strong>Household composition</strong> (adult / kid counts). Scales ingredient quantities in the Cart and Recipe Detail views.</li>
+          <li><strong>Favorites list</strong> (<code>FavoritesStore</code>). Recipe IDs you have starred.</li>
+          <li><strong>Cart contents</strong> (<code>CartStore</code>, key <code>gp.cart.v1</code>). The set of recipes queued for aggregated shopping.</li>
+          <li><strong>Per-recipe buy-list filters</strong> (<code>BuyListStore</code>). Which ingredients on a given recipe you have marked as "already have" vs "still need to buy" &mdash; used to trim the retailer deep-link payload.</li>
+          <li><strong>Swipe / preference history</strong> (<code>MealPreferences</code>). Per-recipe swipe outcomes and the derived <code>preferenceScore</code> used by the Today ranker and Browse feed. Stays on device.</li>
+          <li><strong>Cook-through history.</strong> Which recipes you have opened in Detail, added to cart, or handed off to a retailer. Used locally to influence ranking and to render "Recently cooked" surfaces. Stays on device.</li>
+          <li><strong>Weekly meal plan</strong> (<code>WeeklyPlanStore</code>, key <code>gp.currentWeeklyPlan</code>, Premium+ only). The generated 7-day &times; 4-meal lineup.</li>
+          <li><strong>Preferred retailer setting.</strong> Which grocery retailer Profile is locked to (or <code>auto</code> for smart routing per ADR-0019).</li>
+          <li><strong>Onboarding acknowledgment.</strong> A single boolean recording whether you have seen the AI-recipes disclosure sheet, so we do not re-show it on every launch.</li>
+          <li><strong>Optional Claude API key</strong> (iOS Keychain, service <code>com.gainplate.app</code>, account <code>claudeAPIKey</code>). Only present if you have opted into the Claude Haiku recipe provider from the DEBUG Developer section of Profile and pasted your own key. Stored in the Keychain, never in <code>UserDefaults</code>, never in a plist we ship, and never transmitted to Gainplate &mdash; the app only sends it as the <code>x-api-key</code> header on outbound requests to <code>api.anthropic.com</code>.</li>
+        </ul>
+
+        <p>
+          Uninstalling the app deletes all of the above (the Keychain entry is
+          scoped to the app's service string and is removed with the app). We do
+          not sync any of it to iCloud by default.
+        </p>
+
+        <hr />
+
+        <h2>2. Data sent to third-party services</h2>
+
+        <p>
+          The app calls a small number of anonymous public APIs. <strong>No personal
+          data &mdash; name, email, device identifier, body weight, dietary
+          preferences, favorites, cart &mdash; is transmitted in any of these calls.</strong>
+        </p>
+
+        <h3>2.1 TheMealDB (recipe data)</h3>
+        <ul>
+          <li><strong>What we send:</strong> an anonymous HTTPS request for recipe search / lookup by name, ID, or cuisine.</li>
+          <li><strong>What comes back:</strong> recipe records (title, ingredients, image URL, source URL).</li>
+          <li><strong>Provider:</strong> TheMealDB, <a href="https://www.themealdb.com">themealdb.com</a>.</li>
+        </ul>
+
+        <h3>2.2 Pollinations.ai (AI-assisted recipe generation and imagery)</h3>
+        <ul>
+          <li><strong>What we send:</strong> a food description prompt (protein type, cuisine, meal type, cook-time bucket) and an anonymous HTTPS request. Nothing about your identity or your preferences is included in the prompt.</li>
+          <li><strong>What comes back:</strong> a generated recipe (name, ingredients, instructions) and a food image.</li>
+          <li><strong>Provider:</strong> Pollinations, <a href="https://pollinations.ai">pollinations.ai</a>.</li>
+          <li><strong>AI disclosure:</strong> AI-generated recipes are marked in the app with a purple AI badge. Their macros are recomputed on-device from an ingredient database &mdash; we never trust protein/kcal numbers returned by the language model.</li>
+        </ul>
+
+        <h3>2.3 Walmart and Target deep-links (grocery hand-off)</h3>
+        <ul>
+          <li><strong>What we send:</strong> nothing programmatically. When you tap "Shop ingredients" from Recipe Detail or "Shop cart" from the Cart tab, the app opens the chosen retailer's iOS app (or their website in Safari as a fallback) with a pre-populated search query built from your recipe's or cart's ingredient list. The retailer, not Gainplate, handles the resulting session &mdash; including any account sign-in, cart persistence, and checkout.</li>
+          <li><strong>Which retailer:</strong> Walmart (<code>walmart://search?query=&hellip;</code> &rarr; <code>walmart.com</code> fallback) or Target Drive Up (<code>target://search?query=&hellip;</code> &rarr; <code>target.com</code> fallback), chosen by the smart-routing rule in ADR-0019 (Target for baskets under $35 to skip Walmart's $6.99 pickup/delivery fee, Walmart otherwise) or locked to a single retailer via Profile.</li>
+          <li><strong>What the retailer receives from us:</strong> only the search query string (a list of ingredient names). <strong>No Gainplate identifier, no user profile, no swipe history, no preference score, no cook-through history, and no account handle</strong> is included in the deep link or shared with the retailer through any back-channel. We have no server-side integration with Walmart or Target today.</li>
+          <li><strong>Providers:</strong> Walmart Inc., <a href="https://www.walmart.com">walmart.com</a>; Target Corporation, <a href="https://www.target.com">target.com</a>.</li>
+        </ul>
+
+        <h3>2.4 Anthropic (optional Claude Haiku recipe generation)</h3>
+        <ul>
+          <li><strong>When this runs:</strong> only if you have opted into the Claude Haiku provider in the DEBUG Developer section of Profile and pasted your own Anthropic API key. Off by default. Not exposed in production release builds.</li>
+          <li><strong>What we send:</strong> a food description prompt (protein type, cuisine, meal type, cook-time bucket) plus your API key as the <code>x-api-key</code> header, direct from your device to <code>api.anthropic.com</code>. <strong>No Gainplate identifier, body weight, dietary preference list, favorites, cart, or swipe history is included in the prompt.</strong></li>
+          <li><strong>What comes back:</strong> a generated recipe.</li>
+          <li><strong>Provider:</strong> Anthropic PBC, <a href="https://www.anthropic.com">anthropic.com</a>. Anthropic's use of the request is governed by their own privacy policy and the terms attached to your API key.</li>
+        </ul>
+
+        <h3>2.5 Apple StoreKit (subscription payments)</h3>
+        <ul>
+          <li><strong>What is sent:</strong> standard StoreKit purchase flow. Apple handles all payment processing, receipt validation, and subscription-lifecycle events.</li>
+          <li><strong>Provider:</strong> Apple, standard App Store payment infrastructure.</li>
+          <li><strong>Note:</strong> Gainplate never sees your payment method, billing address, or Apple ID.</li>
+        </ul>
+
+        <hr />
+
+        <h2>3. What we do NOT do</h2>
+
+        <ul>
+          <li><strong>We do not sell your data to advertisers. Ever.</strong> This is not a business model we will ever adopt. The app has no advertising SDKs integrated today, no ad SDK is served, and there is no back-door mechanism that ships user data to an ad network under any circumstance.</li>
+          <li>No user accounts, no sign-in, no email required to use the app.</li>
+          <li>No cross-app or cross-website tracking. We do not use the iOS <code>IDFA</code>, we do not fingerprint your device, and we do not correlate activity across other apps or websites you use.</li>
+          <li>No transmission of any individually-identifiable user data (body weight, dietary preferences, favorites, cart, swipe history, cook-through history) to Gainplate servers or any third party. See Section 3.5 for the strict boundary on aggregate statistics.</li>
+          <li>No advertising SDKs. (The app contains stubs for rewarded ads as a future free-tier unlock mechanism, but no ad SDK is integrated and no ads are served.)</li>
+          <li><strong>Today, no analytics or telemetry SDK is shipped in the app.</strong> Zero analytics data leaves your device in current release builds. If and when a first-party product-analytics SDK (e.g. PostHog) is added in a future release to power the aggregate-partner-statistics use case in Section 3.5, it will land behind the opt-out toggle described in Section 3.5, this policy will be updated with the new effective date, and the change will be surfaced in-app before the SDK ships.</li>
+        </ul>
+
+        <p>
+          The current release's <code>PrivacyInfo.xcprivacy</code> manifest declares
+          <code>NSPrivacyTracking = false</code> and an empty <code>NSPrivacyCollectedDataTypes</code>
+          list, reflecting the fact that no analytics or partner-aggregate
+          pipeline is active in the shipped binary today. Any future release
+          that changes this will update the manifest in the same commit.
+        </p>
+
+        <hr />
+
+        <h2>3.5 Data sharing with partners (grocery retailers)</h2>
+
+        <p>
+          Gainplate's long-term business model is to license aggregate,
+          anonymized recipe-intelligence insights to grocery retailer partners
+          (e.g., Walmart, Target, Kroger, Instacart) so those partners can see
+          the fulfillment performance of routed Gainplate users. This section
+          sets the hard boundaries on what that ever means for your data.
+        </p>
+
+        <h3>3.5.1 What is NEVER shared with partners</h3>
+
+        <p>
+          Individual user data is <strong>never</strong> shared with any grocery retailer,
+          data broker, or other third party in individually-identifiable form.
+          That prohibition specifically includes, and is not limited to:
+        </p>
+
+        <ul>
+          <li>Swipe preferences (<code>MealPreferences</code> outcomes and derived scores).</li>
+          <li>Cook-through history (which recipes you opened, added to cart, or handed off to a retailer).</li>
+          <li>Favorites (<code>FavoritesStore</code> starred recipe IDs).</li>
+          <li>Macro history (per-day protein / kcal actuals derived from cooked meals).</li>
+          <li>Purchase intent (which recipes you routed to Walmart or Target and which ingredients survived the buy-list filter).</li>
+          <li>Body weight, protein target, dietary exclusions, household composition, or any other Profile field.</li>
+        </ul>
+
+        <h3>3.5.2 What MAY be shared with partners</h3>
+
+        <p>
+          Aggregate, anonymized statistics computed across a cohort of
+          Gainplate users <strong>may</strong> be shared with grocery retailer partners
+          solely to demonstrate routing performance &mdash; for example, "median
+          basket size for Gainplate users who chose Walmart in the past 30
+          days," or "cook-through rate for AI-generated recipes vs
+          TheMealDB-sourced recipes."
+        </p>
+
+        <p>
+          Every aggregate export is subject to the following irreducible
+          constraints:
+        </p>
+
+        <ul>
+          <li><strong>Cohort minimum of 100 users.</strong> Any aggregate statistic shared externally must be computed over a cohort of at least 100 Gainplate users. Sub-100 cohorts are dropped, not published, to prevent re-identification by joining a small-cohort statistic back to a single user.</li>
+          <li><strong>No personally-identifying information in the export.</strong> Aggregate exports carry no name, no email address, no IP address, no advertising identifier (<code>IDFA</code>), no vendor identifier (<code>IDFV</code>), no device model string tied to an individual, and no cohort key that could resolve to a single user. Only the aggregate statistic itself and the cohort size travel to the partner.</li>
+          <li><strong>No re-identification-capable joins.</strong> We do not ship keys, hashes, or tokens that a partner could use to line up a Gainplate aggregate row against a specific user in their own systems.</li>
+          <li><strong>Retailer-neutral cohorts.</strong> Aggregate cohorts are constructed across the Gainplate user base as a whole (or across all routed users of the retailer in question); we do not slice cohorts in ways that would encode information about specific individuals.</li>
+        </ul>
+
+        <h3>3.5.3 The Analytics opt-out (kill-switch)</h3>
+
+        <p>
+          Every form of outbound data collection &mdash; the future product-analytics
+          SDK described in Section 3, and the aggregate-partner rollups
+          described in Section 3.5.2 &mdash; is governed by a single opt-out toggle:
+        </p>
+
+        <blockquote>
+          <p><strong>Profile &rarr; App &rarr; Analytics</strong></p>
+        </blockquote>
+
+        <p>
+          Turning this toggle <strong>off</strong> disables ALL outbound data collection
+          by Gainplate: no product-analytics events fire, and your device's
+          activity is excluded from every aggregate cohort computed for a
+          partner. The toggle is a hard kill-switch, not a preference &mdash;
+          turning it off means your device produces zero outbound analytics
+          signal from that point forward, including for the partner-aggregate
+          use case in Section 3.5.2.
+        </p>
+
+        <p>
+          The toggle's state is stored on-device and is respected client-side
+          before any analytics event is emitted, so opting out does not require
+          trusting a server round-trip. Toggle state defaults are documented in
+          the in-app disclosure the first time the app introduces the toggle.
+        </p>
+
+        <h3>3.5.4 We do not sell to advertisers</h3>
+
+        <p>
+          Nothing in Section 3.5 permits the sale of user data (individual or
+          aggregate) to advertisers, ad networks, or data brokers. Aggregate
+          statistics under Section 3.5.2 are provided to grocery retailer
+          partners for the sole purpose of demonstrating fulfillment /
+          routing performance under a B2B licensing arrangement. They are not
+          provided to any advertising ecosystem, and they are not brokered.
+        </p>
+
+        <hr />
+
+        <h2>4. Data retention</h2>
+
+        <p>
+          Because all app data lives only on your device, retention is entirely
+          under your control:
+        </p>
+
+        <ul>
+          <li><strong>In use:</strong> data persists in the app's <code>UserDefaults</code> for as long as the app is installed.</li>
+          <li><strong>Reset:</strong> clearing the app's data (iOS Settings &rarr; General &rarr; iPhone Storage &rarr; Gainplate &rarr; Delete App and reinstall) removes all stored preferences, favorites, and cart entries.</li>
+          <li><strong>Deletion:</strong> uninstalling the app deletes all Gainplate-owned local data. There is nothing for us to retain because nothing was ever uploaded.</li>
+          <li><strong>Backups:</strong> if you use encrypted iCloud or iTunes device backups, Gainplate's local data is included in those backups per Apple's standard backup behavior. We do not manage or access those backups.</li>
+        </ul>
+
+        <hr />
+
+        <h2>5. Your rights (CCPA, GDPR, and international users)</h2>
+
+        <p>
+          Gainplate is designed so that data-subject-rights requests are trivial
+          to satisfy: since we do not collect, store, or process your personal
+          data on our servers, there is nothing for us to hand over, correct,
+          port, or delete on your behalf. Nevertheless, we recognize the rights
+          below and describe how each maps to Gainplate:
+        </p>
+
+        <ul>
+          <li><strong>Right to know / access:</strong> all data the app has about you is visible inside the app (Profile tab shows body weight, protein target, dietary preferences, favorites, cart, household). No server copy exists.</li>
+          <li><strong>Right to deletion:</strong> uninstalling the app deletes all data. There is no server copy to also delete.</li>
+          <li><strong>Right to correction:</strong> edit any field directly in the Profile tab.</li>
+          <li><strong>Right to portability:</strong> screenshot or export the visible data yourself. We do not lock you into a proprietary format.</li>
+          <li><strong>Right to opt out of sale / sharing:</strong> we do not sell your personal data to anyone, for any purpose, ever. We do not share individually-identifiable personal data with third parties for their own use. The only category of data that ever leaves Gainplate in a form derived from user activity is the &ge;100-user aggregate, anonymized cohort statistics described in Section 3.5.2, and even those are gated behind the Profile &rarr; App &rarr; Analytics opt-out toggle (Section 3.5.3), which lets you exclude your device from every aggregate cohort at any time.</li>
+          <li><strong>Right to non-discrimination:</strong> we do not condition access to the app on you providing personal data (there is no login).</li>
+        </ul>
+
+        <p>
+          These rights are honored regardless of your jurisdiction. If you are
+          in California (CCPA/CPRA), the EEA/UK (GDPR/UK-GDPR), Brazil (LGPD),
+          or elsewhere, the same policy applies.
+        </p>
+
+        <hr />
+
+        <h2>6. International data transfers</h2>
+
+        <p>
+          Not applicable. No user-identifying data leaves your device. The
+          third-party HTTPS endpoints listed in Section 2 are called anonymously
+          from your device to whichever regional edge those providers serve &mdash;
+          this is a browser-style anonymous fetch, not a data transfer we
+          control or process.
+        </p>
+
+        <hr />
+
+        <h2>7. Children's privacy</h2>
+
+        <p>
+          The app is not directed to children under 13 and is not designed to
+          attract them. If you are a parent or guardian and believe your child
+          under 13 has used the app, contact us at the email below &mdash; but since
+          Gainplate does not collect any personal information off-device, there
+          is nothing to delete beyond uninstalling the app from that child's
+          device.
+        </p>
+
+        <p>
+          The App Store age rating for Gainplate is 4+ because the content is
+          non-objectionable &mdash; this is not an invitation for use by children
+          under 13, who should not be using apps that reference macro or
+          weight-based nutrition targets without adult supervision.
+        </p>
+
+        <hr />
+
+        <h2>8. Security</h2>
+
+        <p>
+          Data stored on-device is protected by the standard iOS data-protection
+          class assigned to <code>UserDefaults</code>, which encrypts the value when the
+          device is locked. We use HTTPS (TLS 1.2+) for every third-party API
+          call.
+        </p>
+
+        <hr />
+
+        <h2>9. Changes to this policy</h2>
+
+        <p>
+          If the data-handling behavior of the app changes (e.g. we add
+          accounts, cloud sync, activate the analytics pipeline foreshadowed in
+          Sections 3 and 3.5, or enter into a specific grocery retailer
+          partnership that changes the aggregate-export cadence or scope), this
+          policy will be updated and the version, effective date, and
+          last-updated date at the top of this document will change. Where the
+          change is material &mdash; including any activation of the outbound
+          analytics SDK, any new category of aggregate export, or any new
+          partner category beyond grocery retailers &mdash; the app's on-device
+          disclosure will reflect it before the change ships, and the
+          Profile &rarr; App &rarr; Analytics opt-out toggle (Section 3.5.3) will
+          continue to govern all outbound data collection.
+        </p>
+
+        <hr />
+
+        <h2>10. Contact</h2>
+
+        <p>
+          Privacy questions or requests:<br />
+          <strong><a href="mailto:feedback@gainplate.app">feedback@gainplate.app</a></strong>
+        </p>
+
+        <p>
+          Responses within a reasonable time &mdash; this is a solo-developer app, not
+          a support call center.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-mark" aria-hidden="true">G</span>
+          <span>Gainplate</span>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="mailto:feedback@gainplate.app">Contact</a>
+        </nav>
+        <div class="footer-copy">
+          &copy; <span id="year">2026</span> Gainplate. Built for lifters.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
