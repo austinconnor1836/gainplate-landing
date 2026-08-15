@@ -6,6 +6,16 @@
   Content-Type: application/json
   Cache-Control: public, max-age=3600
 
+# Canonical Gainplate dataset — served from the data-pipeline (b→a→c step c).
+# Placeholder JSON today; the data-pipeline in the gainplate-ios repo will
+# emit the full ~38MB bundled-corpus once step (a) formalizes into
+# `data-pipeline/out/*.canonical.json` and a scheduled workflow copies it here.
+# CORS wide-open so third-party consumers can fetch without pre-flight friction.
+/data/*
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
 # Basic hardening. Nothing exotic — no CSP yet (add once we know the exact
 # analytics + partner surfaces we call).
 /*

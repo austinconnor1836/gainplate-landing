@@ -1,0 +1,5 @@
+{
+  "schema": "unversioned",
+  "note": "Placeholder. Replaced at deploy time by the output of data-pipeline (step-a of the b→a→c corpus refactor). See docs/adr/0036-cloudflare-pages-hosting.md.",
+  "recipes": []
+}
