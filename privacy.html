@@ -7,12 +7,12 @@
     <title>Privacy Policy — Gainplate</title>
     <meta
       name="description"
-      content="Gainplate's privacy policy. Local-first iOS meal planner. Nothing individually-identifiable about you is uploaded anywhere."
+      content="Gainplate's privacy policy. No account, no name or email collected; your profile stays on your iPhone. Optional anonymous usage analytics via PostHog."
     />
     <meta property="og:title" content="Privacy Policy — Gainplate" />
     <meta
       property="og:description"
-      content="Local-first iOS meal planner. Nothing individually-identifiable about you is uploaded anywhere."
+      content="No account, no name or email collected; your profile stays on your iPhone. Optional anonymous usage analytics via PostHog."
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://gainplate.app/privacy" />
@@ -38,381 +38,448 @@
         <h1>Gainplate Privacy Policy</h1>
         <div class="legal-meta">
           <p><strong>Effective date:</strong> 2026-07-29</p>
-          <p><strong>Last updated:</strong> 2026-08-16</p>
+          <p><strong>Last updated:</strong> 2026-12-14</p>
         </div>
 
-        <p>
-          Gainplate ("Gainplate", "we", "us", "the app") is an iOS meal-planning app
-          focused on hitting a daily protein target. This policy explains what data
-          the app touches and what leaves your device.
-        </p>
-
-        <p>
-          The short version: <strong>nothing individually-identifiable about you is
-          uploaded anywhere.</strong> Everything you configure &mdash; body weight, dietary
-          preferences, favorites, imported recipes, swipe history, household
-          size &mdash; lives on your iPhone in the app's <code>UserDefaults</code>, its
-          Documents folder, or the iOS Keychain. We do not run servers that receive
-          any of it, and there is no user account to create.
-        </p>
-
-        <p>One categorical exception exists and is described in detail below:</p>
-
+        <p>Gainplate ("Gainplate", "we", "us", "the app") is an iOS meal-planning app
+        focused on hitting a daily protein target. This policy explains what data
+        the app touches and what leaves your device.</p>
+        <p>The short version: there is no account, and we never ask for your
+        name, email or Apple ID. Everything you configure — body weight,
+        dietary preferences, favorites, imported recipes, swipe history,
+        household size — lives on your iPhone in the app's <code>UserDefaults</code>,
+        its Documents folder, or the iOS Keychain. We do not run servers that
+        receive any of it.</p>
+        <p>Two things do leave your device, both described in detail below:</p>
         <ol>
-          <li><strong>Product-interaction analytics via PostHog</strong> (Section 2.4). An install-scoped anonymous ID plus a small closed set of behavioral events (tab views, retailer handoffs, cook-through confirmations, paywall shown / subscribed) is sent to PostHog so we can measure feature usage and retention. No bodyweight, no household, no favorites, no imported recipe content, no email, no Apple ID is ever included. Opt-out toggle: <strong>Profile &rarr; App &rarr; Analytics</strong>.</li>
+        <li><strong>Usage analytics via PostHog</strong> (Section 2.4). A random ID for
+        this install, plus a closed set of usage events (screens viewed,
+        taps such as retailer handoffs and cook-through confirmations,
+        subscription purchases, estimated basket value) and basic device
+        info (model, OS version, locale), is sent to PostHog so we can
+        measure feature usage and retention. PostHog also sees your IP
+        address and derives an approximate location (city / country) from
+        it. These events are linked to that install ID, not to your name.
+        No body weight, household, favorites, imported-recipe names or
+        content, email or Apple ID is included. Turn it off any time:
+        <strong>Profile → App → Analytics</strong>.</li>
+        <li><strong>Retailer links you tap</strong> (Section 2.2). The Walmart and Target
+        web links carry a Gainplate shopping-session code so a future
+        affiliate program can credit the referral.</li>
         </ol>
-
-        <p>
-          The "Add your own recipe" feature is <strong>fully on-device</strong>: photos
-          are OCR'd with Apple's Vision framework and structured into a recipe
-          locally, and nothing derived from the photo or the text you paste or type
-          ever leaves your phone (see Section 6 of the Terms of Use and Section 3
-          below).
-        </p>
-
-        <p>
-          Additionally, future releases may share aggregate, anonymized statistics
-          computed over cohorts of &ge;100 users with grocery retailer partners so
-          those partners can see the routing / fulfillment performance of the
-          Gainplate user base (Section 3.5). Individual user data never enters those
-          aggregates in an identifiable form, and the same Profile &rarr; App &rarr;
-          Analytics opt-out excludes your device from all outbound data collection.
-        </p>
-
-        <p>
-          Gainplate is developed and operated by Austin Connor, an individual
-          solo developer, not an incorporated entity. All references to "we" in
-          this document mean that individual.
-        </p>
-
+        <p>The "Add your own recipe" feature is <strong>fully on-device</strong>: photos are
+        OCR'd with Apple's Vision framework and structured into a recipe
+        locally, and nothing derived from the photo or the text you paste or
+        type ever leaves your phone (see Section 6 of the Terms of Use and
+        Section 3 below).</p>
+        <p>Additionally, future releases may share aggregate, anonymized
+        statistics computed over cohorts of ≥100 users with grocery retailer
+        partners so those partners can see the routing / fulfillment
+        performance of the Gainplate user base (Section 3.5). Individual user
+        data never enters those aggregates in an identifiable form, and the
+        same Profile → App → Analytics opt-out excludes your device from all
+        outbound data collection.</p>
+        <p>Gainplate is developed and operated by Austin Connor, an individual
+        solo developer, not an incorporated entity. All references to "we" in
+        this document mean that individual.</p>
         <hr />
-
-        <h2>1. Data we collect and store on your device</h2>
-
-        <p>
-          The following are stored <strong>locally on the iPhone the app is installed
-          on</strong>, in <code>UserDefaults</code> (or the iOS Keychain where noted). They
-          stay on-device &mdash; they never leave your phone unless you explicitly
-          export them (e.g. by sharing a screenshot) or unless a specific outbound
-          feature described in Section 2 requires them for a single request:
-        </p>
-
+        <h2 id="1-data-we-collect-and-store-on-your-device">1. Data we collect and store on your device</h2>
+        <p>The following are stored <strong>locally on the iPhone the app is installed
+        on</strong>, in <code>UserDefaults</code> (or the iOS Keychain where noted). They stay
+        on-device — they never leave your phone unless you explicitly export
+        them (e.g. by sharing a screenshot) or unless a specific outbound
+        feature described in Section 2 requires them for a single request:</p>
         <ul>
-          <li><strong>Body weight and protein multiplier.</strong> Used to compute the daily protein target displayed on the Today tab.</li>
-          <li><strong>Dietary exclusions and preferred cuisines.</strong> Used to filter recipes in Browse and to shape the Today lineup and recommendations.</li>
-          <li><strong>Cook-time preference.</strong> Sets Browse defaults.</li>
-          <li><strong>Household composition</strong> (adult / kid counts). Scales ingredient quantities on the Recipe Detail view.</li>
-          <li><strong>Favorites list</strong> (<code>FavoritesStore</code>). Recipe IDs you have starred.</li>
-          <li><strong>Imported recipes</strong> (<code>UserRecipesStore</code>, stored as <code>user-recipes.json</code> in the app's Documents folder). Any recipes you have added via the "Add your own recipe" flow &mdash; the structured recipe (name, ingredients, steps, macros) plus the optional user-supplied hero image. Never uploaded. Delete an individual recipe from the "My Recipes" collection at any time; uninstalling removes all imports.</li>
-          <li><strong>Per-recipe buy-list filters</strong> (<code>BuyListStore</code>). Which ingredients on a given recipe you have marked as "already have" vs "still need to buy" &mdash; used to trim the retailer deep-link payload.</li>
-          <li><strong>Swipe / preference history</strong> (<code>MealPreferences</code>). Per-recipe swipe outcomes and the derived <code>preferenceScore</code> used by the Today ranker and Browse feed. Stays on device.</li>
-          <li><strong>Cook-through history.</strong> Which recipes you have opened in Detail or handed off to a retailer. Used locally to influence ranking and to render "Recently cooked" surfaces. Stays on device.</li>
-          <li><strong>Weekly meal plan</strong> (<code>WeeklyPlanStore</code>, key <code>gp.currentWeeklyPlan</code>, Premium+ only). The generated 7-day &times; 4-meal lineup.</li>
-          <li><strong>Preferred retailer setting.</strong> Which grocery retailer Profile is locked to (or <code>auto</code> for smart routing).</li>
-          <li><strong>Onboarding acknowledgment.</strong> A single boolean recording whether you have seen the first-run disclosure sheet, so we do not re-show it on every launch.</li>
+        <li><strong>Body weight and protein multiplier.</strong> Used to compute the daily
+        protein target displayed on the Today tab.</li>
+        <li><strong>Dietary exclusions and preferred cuisines.</strong> Used to filter recipes
+        in Browse and to shape the Today lineup and recommendations.</li>
+        <li><strong>Cook-time preference.</strong> Sets Browse defaults.</li>
+        <li><strong>Household composition</strong> (adult / kid counts). Scales ingredient
+        quantities on the Recipe Detail view.</li>
+        <li><strong>Favorites list</strong> (<code>FavoritesStore</code>). Recipe IDs you have starred.</li>
+        <li><strong>Imported recipes</strong> (<code>UserRecipesStore</code>, stored as
+        <code>user-recipes.json</code> in the app's Documents folder). Any recipes you
+        have added via the "Add your own recipe" flow — the structured
+        recipe (name, ingredients, steps, macros) plus the optional user-
+        supplied hero image. Never uploaded. Delete an individual recipe
+        from the "My Recipes" collection at any time; uninstalling removes
+        all imports.</li>
+        <li><strong>Per-recipe buy-list filters</strong> (<code>BuyListStore</code>). Which ingredients on
+        a given recipe you have marked as "already have" vs "still need to
+        buy" — used to trim the retailer deep-link payload.</li>
+        <li><strong>Swipe / preference history</strong> (<code>MealPreferences</code>). Per-recipe swipe
+        outcomes and the derived <code>preferenceScore</code> used by the Today ranker
+        and Browse feed. Stays on device.</li>
+        <li><strong>Cook-through history.</strong> Which recipes you have opened in Detail
+        or handed off to a retailer. Used locally to influence
+        ranking and to render "Recently cooked" surfaces. Stays on device.</li>
+        <li><strong>Weekly meal plan</strong> (<code>WeeklyPlanStore</code>, key <code>gp.currentWeeklyPlan</code>,
+        Premium only). The generated 7-day × 4-meal lineup.</li>
+        <li><strong>Preferred retailer setting.</strong> Which grocery retailer Profile is
+        locked to (or <code>auto</code> for smart routing per ADR-0019).</li>
+        <li><strong>Onboarding acknowledgment.</strong> A single boolean recording whether you
+        have seen the first-run disclosure sheet, so we do not re-show it on
+        every launch.</li>
         </ul>
-
-        <p>
-          Uninstalling the app deletes all of the above (any Keychain entry is
-          scoped to the app's service string and is removed with the app). We do
-          not sync any of it to iCloud by default.
-        </p>
-
+        <p>Uninstalling the app deletes all of the above. The one exception is
+        the analytics install ID (Section 2.4), which iOS keeps in the
+        Keychain and may restore if you reinstall the app. We do not sync any
+        of it to iCloud by default.</p>
         <hr />
-
-        <h2>2. Data sent to third-party services</h2>
-
-        <p>
-          The app calls a small number of anonymous public APIs. <strong>No personal
-          data &mdash; name, email, device identifier, body weight, dietary
-          preferences, favorites &mdash; is transmitted in any of these calls.</strong> The
-          one place a specific ingredient list crosses the network is a retailer
-          deep link that you explicitly tap (see &sect;2.2 below).
-        </p>
-
-        <h3>2.1 TheMealDB (recipe data)</h3>
+        <h2 id="2-data-sent-to-third-party-services">2. Data sent to third-party services</h2>
+        <p>The app calls a small number of third-party services, listed below.
+        <strong>Your name, email, body weight, dietary preferences and favorites
+        are never transmitted in any of these calls.</strong> The analytics install
+        ID is sent only to PostHog (§2.4). The one place an ingredient name
+        crosses the network is a retailer link that you explicitly tap
+        (§2.2).</p>
+        <h3 id="21-themealdb-recipe-data">2.1 TheMealDB (recipe data)</h3>
         <ul>
-          <li><strong>What we send:</strong> an anonymous HTTPS request for recipe search / lookup by name, ID, or cuisine.</li>
-          <li><strong>What comes back:</strong> recipe records (title, ingredients, image URL, source URL).</li>
-          <li><strong>Provider:</strong> TheMealDB, <a href="https://www.themealdb.com">themealdb.com</a>.</li>
+        <li><strong>What we send:</strong> an anonymous HTTPS request for recipe search /
+        lookup by name, ID, or cuisine.</li>
+        <li><strong>What comes back:</strong> recipe records (title, ingredients, image URL,
+        source URL).</li>
+        <li><strong>Provider:</strong> TheMealDB, <a href="https://www.themealdb.com">themealdb.com</a>.</li>
         </ul>
-
-        <h3>2.2 Retailer deep-links (grocery hand-off)</h3>
+        <h3 id="22-retailer-deep-links-grocery-hand-off">2.2 Retailer deep-links (grocery hand-off)</h3>
         <ul>
-          <li><strong>What we send:</strong> nothing programmatically. When you tap a per-ingredient retailer glyph on Recipe Detail, the app opens the chosen retailer's iOS app (or their website in Safari as a fallback) with a search query for that single ingredient pre-populated. The retailer, not Gainplate, handles the resulting session &mdash; including any account sign-in, cart persistence, and checkout.</li>
-          <li><strong>Which retailer:</strong> Walmart, Target, Kroger, or Hy-Vee &mdash; chosen by the smart-routing rule or locked to a single retailer via Profile. Walmart and Target open via a native scheme (<code>walmart://search?query=&hellip;</code> / <code>target://search?query=&hellip;</code>) with a <code>walmart.com</code> / <code>target.com</code> web fallback; Kroger and Hy-Vee open their website search directly.</li>
-          <li><strong>What the retailer receives from us:</strong> only the search query string (a list of ingredient names). <strong>No Gainplate identifier, no user profile, no swipe history, no preference score, no cook-through history, and no account handle</strong> is included in the deep link or shared with the retailer through any back-channel. We have no server-side integration with any retailer today.</li>
-          <li><strong>Providers:</strong> Walmart Inc., <a href="https://www.walmart.com">walmart.com</a>; Target Corporation, <a href="https://www.target.com">target.com</a>; The Kroger Co., <a href="https://www.kroger.com">kroger.com</a>; Hy-Vee, Inc., <a href="https://www.hy-vee.com">hy-vee.com</a>.</li>
+        <li><strong>What we send:</strong> nothing programmatically. When you tap a
+        per-ingredient retailer glyph on Recipe Detail (per ADR-0022), the
+        app opens the chosen retailer's iOS app (or their website in Safari
+        as a fallback) with a search query for that single ingredient
+        pre-populated. The retailer, not Gainplate, handles the resulting
+        session — including any account sign-in, cart persistence, and
+        checkout.</li>
+        <li><strong>Which retailer:</strong> Walmart, Target, Kroger, or Hy-Vee — chosen by
+        the smart-routing rule in ADR-0019 or locked to a single retailer
+        via Profile. Walmart and Target open via a native scheme
+        (<code>walmart://search?query=…</code> / <code>target://search?query=…</code>) with a
+        <code>walmart.com</code> / <code>target.com</code> web fallback; Kroger and Hy-Vee open
+        their website search directly.</li>
+        <li><strong>What the retailer receives from us:</strong> the search query string
+        (the ingredient name). On the <strong>Walmart and Target web links</strong>
+        (not the app links), we also add a referral code in the form
+        <code>gp_&lt;session&gt;_&lt;recipe&gt;</code>: <code>&lt;session&gt;</code> is a random ID that changes
+        every 30-minute shopping session, and <code>&lt;recipe&gt;</code> is the Gainplate
+        recipe ID (a random <code>user-…</code> ID for your own recipes, never the
+        recipe name). This lets an affiliate program credit the referral.
+        The same session ID is in our PostHog analytics. The code is not
+        your install ID and contains no profile data. <strong>No user profile,
+        swipe history, preference score, cook-through history or account
+        handle</strong> is included in the link or shared with the retailer
+        through any back-channel. Amazon links may carry a fixed store tag
+        (<code>tag=</code>) that is the same for every user. We have no server-side
+        integration with any retailer today, and we do not currently
+        receive or join retailer commission reports.</li>
+        <li><strong>Providers:</strong> Walmart Inc., <a href="https://www.walmart.com">walmart.com</a>;
+        Target Corporation, <a href="https://www.target.com">target.com</a>; The Kroger
+        Co., <a href="https://www.kroger.com">kroger.com</a>; Hy-Vee, Inc.,
+        <a href="https://www.hy-vee.com">hy-vee.com</a>.</li>
         </ul>
-
-        <h3>2.3 Apple StoreKit (subscription payments)</h3>
+        <h3 id="23-apple-storekit-subscription-payments">2.3 Apple StoreKit (subscription payments)</h3>
         <ul>
-          <li><strong>What is sent:</strong> standard StoreKit purchase flow. Apple handles all payment processing, receipt validation, and subscription-lifecycle events.</li>
-          <li><strong>Provider:</strong> Apple, standard App Store payment infrastructure.</li>
-          <li><strong>Note:</strong> Gainplate never sees your payment method, billing address, or Apple ID.</li>
+        <li><strong>What is sent:</strong> standard StoreKit purchase flow. Apple handles all
+        payment processing, receipt validation, and subscription-lifecycle
+        events.</li>
+        <li><strong>Provider:</strong> Apple, standard App Store payment infrastructure.</li>
+        <li><strong>Note:</strong> Gainplate never sees your payment method, billing address,
+        or Apple ID.</li>
         </ul>
-
-        <h3>2.4 PostHog (product-interaction analytics)</h3>
+        <h3 id="24-posthog-product-interaction-analytics">2.4 PostHog (product-interaction analytics)</h3>
         <ul>
-          <li><strong>What we send:</strong> a small, closed set of behavioral events that measure feature usage and retention. The full catalog is defined in <code>Sources/GainplateApp/Services/Analytics.swift</code> (<code>AnalyticsEvent</code> enum) and includes: <code>app_launched</code>, <code>tab_viewed</code>, <code>recipe_viewed</code>, <code>recipe_favorited</code>, retailer handoff initiated / completed events (with recipe id, ingredient count, and an estimated basket-value bucket &mdash; no user identity, no bodyweight, no household), cook-through confirmed / skipped, paywall shown / subscribed, and shopping-session start / end events. Each event carries an <strong>install-scoped anonymous ID</strong> (a random UUID minted on first launch and stored in the iOS Keychain under <code>gp.analytics.installID</code>) as the PostHog <code>distinctId</code> so retention and cohort math work without ever handing PostHog anything derivable back to a person.</li>
-          <li><strong>What is NEVER sent:</strong> body weight, protein target, household composition, dietary exclusions, favorites list contents, imported-recipe content, email address, Apple ID, IDFA, IDFV, IP address (we don't set it; PostHog's edge sees whatever your network already reveals), device model tied to an individual, or any content of photos / OCR text / typed recipes.</li>
-          <li><strong>Endpoint:</strong> <code>https://us.i.posthog.com</code> (PostHog's US cloud).</li>
-          <li><strong>Provider:</strong> PostHog Inc., <a href="https://posthog.com">posthog.com</a>. PostHog's own privacy policy governs their processing of the events described above.</li>
-          <li><strong>Retention:</strong> subject to PostHog's default retention on our project (currently 1 year for raw events, per PostHog's US-cloud defaults). We do not export raw event data outside PostHog.</li>
-          <li><strong>Opt-out (kill-switch):</strong> <strong>Profile &rarr; App &rarr; Analytics</strong>. Toggling this off immediately calls PostHog's <code>optOut()</code> and short-circuits every subsequent <code>track(&hellip;)</code> call in the app, so no queued event replays and no future event fires while opt-out is set. The toggle state is stored on-device (<code>UserDefaults</code> key <code>gp.analytics.optedOut</code>); the SDK is initialised at launch and respects the persisted opt-out before any network call. Session replay is disabled at the SDK config level; no session recording ever leaves your device.</li>
+        <li><strong>What we send:</strong> a closed set of usage events. The full catalog is
+        defined in <code>Sources/GainplateApp/Services/Analytics.swift</code>
+        (<code>AnalyticsEvent</code> enum) and includes: <code>app_launched</code>, <code>tab_viewed</code>,
+        <code>recipe_viewed</code>, <code>recipe_favorited</code>, retailer handoff initiated /
+        completed events (with the retailer, recipe ID, ingredient count,
+        estimated basket value and shopping-session ID), cook-through
+        confirmed / skipped, paywall shown / subscribed, and shopping-session
+        start / end events. The PostHog SDK also sends a <code>$screen</code> event
+        when you open a screen.</li>
+        <li><strong>Recipe names:</strong> for Gainplate's own recipes, handoff events include
+        the recipe name. For recipes you add yourself (typed, pasted or
+        imported from a link) we send only the flag <code>recipe_source = "imported"</code> and the recipe's random ID — <strong>never the name or any
+        other content you entered.</strong></li>
+        <li><strong>Identifier:</strong> every event carries a random <strong>install ID</strong> (a UUID
+        minted on first launch and stored in the iOS Keychain under
+        <code>gp.analytics.installID</code>), used as the PostHog <code>distinctId</code>, plus
+        PostHog's own random device ID. Your events are therefore linked to
+        each other and to this install, but not to your name, email or
+        Apple ID.</li>
+        <li><strong>Device info:</strong> the PostHog SDK adds device context to every event:
+        app version, device model, OS name and version, screen size,
+        locale, time zone, and whether you are on Wi-Fi or cellular.</li>
+        <li><strong>IP address and approximate location:</strong> we do not put your IP
+        address in events, but PostHog's servers receive it with each
+        request and, by default, use it to derive an approximate location
+        (city / region / country).</li>
+        <li><strong>What is NEVER sent:</strong> body weight, protein target, household
+        composition, dietary exclusions, favorites list contents, the name
+        or content of recipes you add, email address, Apple ID, IDFA,
+        IDFV, precise location, or any content of photos / OCR text /
+        typed recipes.</li>
+        <li><strong>Endpoint:</strong> <code>https://us.i.posthog.com</code> (PostHog's US cloud).</li>
+        <li><strong>Provider:</strong> PostHog Inc., <a href="https://posthog.com">posthog.com</a>.
+        PostHog's own privacy policy governs their processing of the events
+        described above.</li>
+        <li><strong>Retention:</strong> subject to PostHog's default retention on our project
+        (currently 1 year for raw events, per PostHog's US-cloud defaults).
+        We do not export raw event data outside PostHog.</li>
+        <li><strong>Opt-out (kill-switch):</strong> <strong>Profile → App → Analytics</strong>. Toggling
+        this off immediately calls PostHog's <code>optOut()</code> and short-circuits
+        every subsequent <code>track(...)</code> call in the app, so no queued event
+        replays and no future event fires while opt-out is set. The toggle
+        state is stored on-device (<code>UserDefaults</code> key
+        <code>gp.analytics.optedOut</code>); the SDK is initialised at launch and
+        respects the persisted opt-out before any network call. Session
+        replay is disabled at the SDK config level; no session recording
+        ever leaves your device.</li>
         </ul>
-
+        <h3 id="25-other-anonymous-requests">2.5 Other anonymous requests</h3>
+        <p>The app also makes plain downloads that carry no Gainplate identifier
+        and no personal data: the recipe library and browse cards (Cloudflare
+        R2), a static recipe mirror on GitHub Pages, the access-code list
+        (checked on your device), and Apple's App Store lookup to see whether
+        an update is available. When you import a recipe from a link, your
+        phone fetches that web page directly from the site you pasted; we do
+        not see it.</p>
         <hr />
-
-        <h2>3. What we do NOT do</h2>
-
+        <h2 id="3-what-we-do-not-do">3. What we do NOT do</h2>
         <ul>
-          <li><strong>We do not sell your data to advertisers. Ever.</strong> This is not a business model we will ever adopt. The app has no advertising SDKs integrated today, no ad SDK is served, and there is no back-door mechanism that ships user data to an ad network under any circumstance.</li>
-          <li>No user accounts, no sign-in, no email required to use the app.</li>
-          <li>No cross-app or cross-website tracking. We do not use the iOS <code>IDFA</code>, we do not fingerprint your device, and we do not correlate activity across other apps or websites you use.</li>
-          <li>No transmission of any individually-identifiable user data (body weight, dietary preferences, favorites, imported-recipe content, swipe history, cook-through history) to Gainplate servers or any third party. The install-scoped anonymous ID sent to PostHog (Section 2.4) is a random UUID that is not linked to any real-world identifier. See Section 3.5 for the strict boundary on aggregate statistics shared with grocery-retailer partners.</li>
-          <li>No AI / language-model calls. The app makes no LLM requests. The "Add your own recipe" import runs entirely on-device (Apple Vision OCR + local structuring); nothing you scan, paste, or type is sent to any server or AI service.</li>
-          <li>No advertising SDKs. (The app contains stubs for rewarded ads as a future free-tier unlock mechanism, but no ad SDK is integrated and no ads are served.)</li>
-          <li><strong>We do not sell your personal data.</strong> Product-interaction analytics described in Section 2.4 are used solely to measure feature usage and retention for our own product decisions &mdash; not sold, brokered, or licensed to any third party.</li>
-          <li><strong>Analytics posture:</strong> the app ships with PostHog integrated for product-interaction analytics as described in Section 2.4. The event catalog is closed and explicit &mdash; no free-form event names, no identity payload &mdash; and the entire pipeline is governed by the Profile &rarr; App &rarr; Analytics opt-out toggle (Section 3.5.3).</li>
+        <li><strong>We do not sell your data to advertisers. Ever.</strong> This is not a
+        business model we will ever adopt. The app has no advertising SDKs
+        integrated today, no ad SDK is served, and there is no back-door
+        mechanism that ships user data to an ad network under any
+        circumstance.</li>
+        <li>No user accounts, no sign-in, no email required to use the app.</li>
+        <li>No cross-app or cross-website tracking. We do not use the iOS
+        <code>IDFA</code>, we do not fingerprint your device, and we do not correlate
+        activity across other apps or websites you use.</li>
+        <li>No transmission of your profile data (body weight, dietary
+        preferences, favorites, the names or content of recipes you add,
+        swipe history) to Gainplate servers or any third party. Usage events
+        sent to PostHog (Section 2.4) are linked to a random install ID, not
+        to any real-world identifier we hold. See Section 3.5 for the strict
+        boundary on aggregate statistics shared with grocery-retailer
+        partners.</li>
+        <li>No AI / language-model calls. The app makes no LLM requests. The
+        "Add your own recipe" import runs entirely on-device (Apple Vision
+        OCR + local structuring); nothing you scan, paste, or type is sent
+        to any server or AI service.</li>
+        <li>No advertising SDKs. (The app contains stubs for rewarded ads as a
+        future free-tier unlock mechanism, but no ad SDK is integrated and
+        no ads are served.)</li>
+        <li><strong>We do not sell your personal data.</strong> Product-interaction analytics
+        described in Section 2.4 are used solely to measure feature usage
+        and retention for our own product decisions — not sold, brokered,
+        or licensed to any third party.</li>
+        <li><strong>Analytics posture:</strong> the app ships with PostHog integrated for
+        product-interaction analytics as described in Section 2.4. The
+        event catalog is closed and explicit — no free-form event names, no
+        identity payload — and the entire pipeline is governed by the
+        Profile → App → Analytics opt-out toggle (Section 3.5.3).</li>
         </ul>
-
-        <p>
-          The current release's <code>PrivacyInfo.xcprivacy</code> manifest declares
-          <code>NSPrivacyTracking = false</code> (PostHog analytics is first-party,
-          own-app-scope only, keyed to a random install-scoped ID and never used for
-          cross-app tracking &mdash; so under Apple's ATT definition this is
-          "collection," not "tracking") and an <code>NSPrivacyCollectedDataTypes</code>
-          array covering the <code>NSPrivacyCollectedDataTypeProductInteraction</code>
-          data class, with <code>NSPrivacyCollectedDataTypePurpose</code> =
-          <code>Analytics</code> and both <code>NSPrivacyCollectedDataTypeLinked</code>
-          and <code>NSPrivacyCollectedDataTypeTracking</code> set to <code>false</code>.
-          Required-reason API declarations cover <code>UserDefaults</code> access
-          (<code>CA92.1</code>) and <code>FileTimestamp</code> access
-          (<code>C617.1</code>). Any future release that changes this will update the
-          manifest in the same commit.
-        </p>
-
+        <p>The current release's <code>PrivacyInfo.xcprivacy</code> manifest declares
+        <code>NSPrivacyTracking = false</code> (PostHog analytics is first-party,
+        own-app-scope only and never used for cross-app tracking or
+        advertising, so under Apple's ATT definition this is "collection,"
+        not "tracking"). Its <code>NSPrivacyCollectedDataTypes</code> array lists Device
+        ID, Product Interaction, Purchase History, Coarse Location and Other
+        Diagnostic Data, each <strong>linked</strong> to the install ID, <strong>not used for
+        tracking</strong>, with purpose <code>Analytics</code>. Required-reason API declarations
+        cover <code>UserDefaults</code> (<code>CA92.1</code>), file timestamps (<code>C617.1</code>) and
+        system boot time (<code>35F9.1</code>, used by the PostHog SDK). Any future
+        release that changes this will update the manifest in the same
+        commit.</p>
         <hr />
-
-        <h2>3.5 Data sharing with partners (grocery retailers)</h2>
-
-        <p>
-          Gainplate's long-term business model is to license aggregate,
-          anonymized recipe-intelligence insights to grocery retailer partners
-          (e.g., Walmart, Target, Kroger, Instacart) so those partners can see
-          the fulfillment performance of routed Gainplate users. This section
-          sets the hard boundaries on what that ever means for your data.
-        </p>
-
-        <h3>3.5.1 What is NEVER shared with partners</h3>
-
-        <p>
-          Individual user data is <strong>never</strong> shared with any grocery retailer,
-          data broker, or other third party in individually-identifiable form.
-          That prohibition specifically includes, and is not limited to:
-        </p>
-
+        <h2 id="35-data-sharing-with-partners-grocery-retailers">3.5 Data sharing with partners (grocery retailers)</h2>
+        <p>Gainplate's long-term business model is to license aggregate,
+        anonymized recipe-intelligence insights to grocery retailer partners
+        (e.g., Walmart, Target, Kroger, Instacart) so those partners can see
+        the fulfillment performance of routed Gainplate users. This section
+        sets the hard boundaries on what that ever means for your data.</p>
+        <h3 id="351-what-is-never-shared-with-partners">3.5.1 What is NEVER shared with partners</h3>
+        <p>Individual user data is <strong>never</strong> shared with any grocery retailer,
+        data broker, or other third party in individually-identifiable form.
+        That prohibition specifically includes, and is not limited to:</p>
         <ul>
-          <li>Swipe preferences (<code>MealPreferences</code> outcomes and derived scores).</li>
-          <li>Cook-through history (which recipes you opened, handed off to a retailer, or confirmed you cooked).</li>
-          <li>Favorites (<code>FavoritesStore</code> starred recipe IDs).</li>
-          <li>Macro history (per-day protein / kcal actuals derived from cooked meals).</li>
-          <li>Purchase intent (which recipes or ingredients you routed to Walmart, Target, or Kroger and which ingredients survived the buy-list filter).</li>
-          <li>Body weight, protein target, dietary exclusions, household composition, or any other Profile field.</li>
+        <li>Swipe preferences (<code>MealPreferences</code> outcomes and derived scores).</li>
+        <li>Cook-through history (which recipes you opened, handed off to a
+        retailer, or confirmed you cooked).</li>
+        <li>Favorites (<code>FavoritesStore</code> starred recipe IDs).</li>
+        <li>Macro history (per-day protein / kcal actuals derived from cooked
+        meals).</li>
+        <li>Purchase intent (which recipes or ingredients you routed to Walmart,
+        Target, or Kroger and which ingredients survived the buy-list
+        filter).</li>
+        <li>Body weight, protein target, dietary exclusions, household
+        composition, or any other Profile field.</li>
         </ul>
-
-        <h3>3.5.2 What MAY be shared with partners</h3>
-
-        <p>
-          Aggregate, anonymized statistics computed across a cohort of
-          Gainplate users <strong>may</strong> be shared with grocery retailer partners
-          solely to demonstrate routing performance &mdash; for example, "median
-          basket size for Gainplate users who chose Walmart in the past 30
-          days," or "cook-through rate for imported recipes vs
-          TheMealDB-sourced recipes."
-        </p>
-
-        <p>
-          Every aggregate export is subject to the following irreducible
-          constraints:
-        </p>
-
+        <h3 id="352-what-may-be-shared-with-partners">3.5.2 What MAY be shared with partners</h3>
+        <p>Aggregate, anonymized statistics computed across a cohort of
+        Gainplate users <strong>may</strong> be shared with grocery retailer partners
+        solely to demonstrate routing performance — for example, "median
+        basket size for Gainplate users who chose Walmart in the past 30
+        days," or "cook-through rate for imported recipes vs
+        TheMealDB-sourced recipes."</p>
+        <p>Every aggregate export is subject to the following irreducible
+        constraints:</p>
         <ul>
-          <li><strong>Cohort minimum of 100 users.</strong> Any aggregate statistic shared externally must be computed over a cohort of at least 100 Gainplate users. Sub-100 cohorts are dropped, not published, to prevent re-identification by joining a small-cohort statistic back to a single user.</li>
-          <li><strong>No personally-identifying information in the export.</strong> Aggregate exports carry no name, no email address, no IP address, no advertising identifier (<code>IDFA</code>), no vendor identifier (<code>IDFV</code>), no device model string tied to an individual, and no cohort key that could resolve to a single user. Only the aggregate statistic itself and the cohort size travel to the partner.</li>
-          <li><strong>No re-identification-capable joins.</strong> We do not ship keys, hashes, or tokens that a partner could use to line up a Gainplate aggregate row against a specific user in their own systems.</li>
-          <li><strong>Retailer-neutral cohorts.</strong> Aggregate cohorts are constructed across the Gainplate user base as a whole (or across all routed users of the retailer in question); we do not slice cohorts in ways that would encode information about specific individuals.</li>
+        <li><strong>Cohort minimum of 100 users.</strong> Any aggregate statistic shared
+        externally must be computed over a cohort of at least 100
+        Gainplate users. Sub-100 cohorts are dropped, not published, to
+        prevent re-identification by joining a small-cohort statistic back
+        to a single user.</li>
+        <li><strong>No personally-identifying information in the export.</strong> Aggregate
+        exports carry no name, no email address, no IP address, no
+        advertising identifier (<code>IDFA</code>), no vendor identifier (<code>IDFV</code>), no
+        device model string tied to an individual, and no cohort key that
+        could resolve to a single user. Only the aggregate statistic itself
+        and the cohort size travel to the partner.</li>
+        <li><strong>No re-identification-capable joins.</strong> We do not ship keys,
+        hashes, or tokens that a partner could use to line up a Gainplate
+        aggregate row against a specific user in their own systems.</li>
+        <li><strong>Retailer-neutral cohorts.</strong> Aggregate cohorts are constructed
+        across the Gainplate user base as a whole (or across all routed
+        users of the retailer in question); we do not slice cohorts in ways
+        that would encode information about specific individuals.</li>
         </ul>
-
-        <h3>3.5.3 The Analytics opt-out (kill-switch)</h3>
-
-        <p>
-          Every form of outbound analytics data collection &mdash; the PostHog
-          product-interaction pipeline described in Section 2.4, and the
-          aggregate-partner rollups described in Section 3.5.2 &mdash; is governed by
-          a single opt-out toggle:
-        </p>
-
+        <h3 id="353-the-analytics-opt-out-kill-switch">3.5.3 The Analytics opt-out (kill-switch)</h3>
+        <p>Every form of outbound analytics data collection — the PostHog
+        product-interaction pipeline described in Section 2.4, and the
+        aggregate-partner rollups described in Section 3.5.2 — is governed by
+        a single opt-out toggle:</p>
         <blockquote>
-          <p><strong>Profile &rarr; App &rarr; Analytics</strong></p>
+        <p><strong>Profile → App → Analytics</strong></p>
         </blockquote>
-
-        <p>
-          Turning this toggle <strong>off</strong> disables ALL outbound analytics data
-          collection by Gainplate: no product-analytics events fire, PostHog's own
-          <code>optOut()</code> is engaged at the SDK level so nothing queued is
-          flushed, and your device's activity is excluded from every aggregate
-          cohort computed for a partner. The toggle is a hard kill-switch, not a
-          preference &mdash; turning it off means your device produces zero outbound
-          analytics signal from that point forward, including for the
-          partner-aggregate use case in Section 3.5.2.
-        </p>
-
-        <p>
-          Note: the opt-out governs analytics only. Third-party network calls
-          required to deliver a feature you explicitly invoke &mdash; TheMealDB recipe
-          lookups (&sect;2.1), the retailer deep link that opens when you tap an
-          ingredient's shop glyph (&sect;2.2), and Apple's StoreKit purchase flow
-          (&sect;2.3) &mdash; are not analytics and are not governed by this toggle. They
-          fire only when you take the action that requires them.
-        </p>
-
-        <p>
-          The toggle's state is stored on-device and is respected client-side
-          before any analytics event is emitted, so opting out does not require
-          trusting a server round-trip. Toggle state defaults are documented in the
-          in-app disclosure the first time the app introduces the toggle.
-        </p>
-
-        <h3>3.5.4 We do not sell to advertisers</h3>
-
-        <p>
-          Nothing in Section 3.5 permits the sale of user data (individual or
-          aggregate) to advertisers, ad networks, or data brokers. Aggregate
-          statistics under Section 3.5.2 are provided to grocery retailer partners
-          for the sole purpose of demonstrating fulfillment / routing performance
-          under a B2B licensing arrangement. They are not provided to any
-          advertising ecosystem, and they are not brokered.
-        </p>
-
+        <p>Turning this toggle <strong>off</strong> disables ALL outbound analytics data
+        collection by Gainplate: no product-analytics events fire, PostHog's
+        own <code>optOut()</code> is engaged at the SDK level so nothing queued is
+        flushed, and your device's activity is excluded from every aggregate
+        cohort computed for a partner. The toggle is a hard kill-switch, not
+        a preference — turning it off means your device produces zero
+        outbound analytics signal from that point forward, including for the
+        partner-aggregate use case in Section 3.5.2.</p>
+        <p>Note: the opt-out governs analytics only. Third-party network calls
+        required to deliver a feature you explicitly invoke — TheMealDB
+        recipe lookups (§2.1), the retailer deep link that opens when you tap
+        an ingredient's shop glyph (§2.2), and Apple's StoreKit purchase flow
+        (§2.3) — are not analytics and are not governed by this toggle. They
+        fire only when you take the action that requires them.</p>
+        <p>The toggle's state is stored on-device and is respected client-side
+        before any analytics event is emitted, so opting out does not require
+        trusting a server round-trip. Toggle state defaults are documented in
+        the in-app disclosure the first time the app introduces the toggle.</p>
+        <h3 id="354-we-do-not-sell-to-advertisers">3.5.4 We do not sell to advertisers</h3>
+        <p>Nothing in Section 3.5 permits the sale of user data (individual or
+        aggregate) to advertisers, ad networks, or data brokers. Aggregate
+        statistics under Section 3.5.2 are provided to grocery retailer
+        partners for the sole purpose of demonstrating fulfillment /
+        routing performance under a B2B licensing arrangement. They are not
+        provided to any advertising ecosystem, and they are not brokered.</p>
         <hr />
-
-        <h2>4. Data retention</h2>
-
-        <p>
-          Because all app data lives only on your device, retention is entirely
-          under your control:
-        </p>
-
+        <h2 id="4-data-retention">4. Data retention</h2>
+        <p>App data (your profile, favorites, recipes) lives only on your device,
+        so its retention is under your control. Analytics events sent to
+        PostHog are kept for about one year (Section 2.4) and then deleted.</p>
         <ul>
-          <li><strong>In use:</strong> data persists in the app's <code>UserDefaults</code> (and, for imported recipes, in the Documents folder) for as long as the app is installed.</li>
-          <li><strong>Reset:</strong> clearing the app's data (iOS Settings &rarr; General &rarr; iPhone Storage &rarr; Gainplate &rarr; Delete App and reinstall) removes all stored preferences, favorites, and imported recipes.</li>
-          <li><strong>Deletion:</strong> uninstalling the app deletes all Gainplate-owned local data. There is nothing for us to retain because nothing was ever uploaded.</li>
-          <li><strong>Backups:</strong> if you use encrypted iCloud or iTunes device backups, Gainplate's local data is included in those backups per Apple's standard backup behavior. We do not manage or access those backups.</li>
+        <li><strong>In use:</strong> data persists in the app's <code>UserDefaults</code> (and, for
+        imported recipes, in the Documents folder) for as long as the app
+        is installed.</li>
+        <li><strong>Reset:</strong> clearing the app's data (iOS Settings → General →
+        iPhone Storage → Gainplate → Delete App and reinstall) removes all
+        stored preferences, favorites, and imported recipes.</li>
+        <li><strong>Deletion:</strong> uninstalling the app deletes all Gainplate-owned local
+        data (except, possibly, the analytics install ID in the Keychain).
+        It does not delete analytics events already sent to PostHog; those
+        expire under the retention period above, or you can ask us to
+        delete them (Section 5).</li>
+        <li><strong>Backups:</strong> if you use encrypted iCloud or iTunes device backups,
+        Gainplate's local data is included in those backups per Apple's
+        standard backup behavior. We do not manage or access those backups.</li>
         </ul>
-
         <hr />
-
-        <h2>5. Your rights (CCPA, GDPR, and international users)</h2>
-
-        <p>
-          Gainplate is designed so that data-subject-rights requests are trivial
-          to satisfy: since we do not collect, store, or process your personal
-          data on our servers, there is nothing for us to hand over, correct,
-          port, or delete on your behalf. Nevertheless, we recognize the rights
-          below and describe how each maps to Gainplate:
-        </p>
-
+        <h2 id="5-your-rights-ccpa-gdpr-and-international-users">5. Your rights (CCPA, GDPR, and international users)</h2>
+        <p>Your profile data never leaves your device, so most requests are
+        handled in the app itself. The only data we hold off-device is the
+        PostHog usage events in Section 2.4, linked to a random install ID.
+        We recognize the rights below and describe how each maps to
+        Gainplate:</p>
         <ul>
-          <li><strong>Right to know / access:</strong> all data the app has about you is visible inside the app (Profile tab shows body weight, protein target, dietary preferences, favorites, imported recipes, household). No server copy exists.</li>
-          <li><strong>Right to deletion:</strong> uninstalling the app deletes all data. There is no server copy to also delete.</li>
-          <li><strong>Right to correction:</strong> edit any field directly in the Profile tab.</li>
-          <li><strong>Right to portability:</strong> screenshot or export the visible data yourself. We do not lock you into a proprietary format.</li>
-          <li><strong>Right to opt out of sale / sharing:</strong> we do not sell your personal data to anyone, for any purpose, ever. We do not share individually-identifiable personal data with third parties for their own use. The only category of data that ever leaves Gainplate in a form derived from user activity is the &ge;100-user aggregate, anonymized cohort statistics described in Section 3.5.2, and even those are gated behind the Profile &rarr; App &rarr; Analytics opt-out toggle (Section 3.5.3), which lets you exclude your device from every aggregate cohort at any time.</li>
-          <li><strong>Right to non-discrimination:</strong> we do not condition access to the app on you providing personal data (there is no login).</li>
+        <li><strong>Right to know / access:</strong> all profile data the app has about you
+        is visible inside the app (Profile tab shows body weight, protein
+        target, dietary preferences, favorites, imported recipes,
+        household). For PostHog usage events, see Section 2.4 for exactly
+        what is collected.</li>
+        <li><strong>Right to deletion:</strong> uninstalling the app deletes all local data.
+        To have your PostHog usage events deleted, email us (Section 10).
+        Because we do not know who you are, we may need your help to find
+        your install's events (for example, the date and approximate time
+        you used a feature). Turning off <strong>Profile → App → Analytics</strong> stops
+        any new events.</li>
+        <li><strong>Right to correction:</strong> edit any field directly in the Profile tab.</li>
+        <li><strong>Right to portability:</strong> screenshot or export the visible data
+        yourself. We do not lock you into a proprietary format.</li>
+        <li><strong>Right to opt out of sale / sharing:</strong> we do not sell your personal
+        data to anyone, for any purpose, ever. We do not share personal data
+        with third parties for their own use. PostHog processes usage events
+        on our behalf as a service provider. The only data derived from user
+        activity that may ever be shared with partners is the ≥100-user
+        aggregate, anonymized cohort statistics described in Section 3.5.2,
+        and those are gated behind the Profile → App → Analytics opt-out
+        toggle (Section 3.5.3).</li>
+        <li><strong>Right to non-discrimination:</strong> we do not condition access to the
+        app on you providing personal data (there is no login).</li>
         </ul>
-
-        <p>
-          These rights are honored regardless of your jurisdiction. If you are
-          in California (CCPA/CPRA), the EEA/UK (GDPR/UK-GDPR), Brazil (LGPD),
-          or elsewhere, the same policy applies.
-        </p>
-
+        <p>These rights are honored regardless of your jurisdiction. If you are
+        in California (CCPA/CPRA), the EEA/UK (GDPR/UK-GDPR), Brazil (LGPD),
+        or elsewhere, the same policy applies.</p>
         <hr />
-
-        <h2>6. International data transfers</h2>
-
-        <p>
-          Not applicable. No user-identifying data leaves your device. The
-          third-party HTTPS endpoints listed in Section 2 are called anonymously
-          from your device to whichever regional edge those providers serve &mdash;
-          this is a browser-style anonymous fetch, not a data transfer we control
-          or process.
-        </p>
-
+        <h2 id="6-international-data-transfers">6. International data transfers</h2>
+        <p>Analytics events (Section 2.4) are processed by PostHog in the United
+        States (<code>us.i.posthog.com</code>). If you use Gainplate outside the US, those
+        events, including your IP address as received by PostHog, are
+        transferred to the US. You can stop this at any time with <strong>Profile →
+        App → Analytics</strong>. The other endpoints listed in Section 2 are fetched
+        from your device without any Gainplate identifier.</p>
         <hr />
-
-        <h2>7. Children's privacy</h2>
-
-        <p>
-          The app is not directed to children under 13 and is not designed to
-          attract them. If you are a parent or guardian and believe your child
-          under 13 has used the app, contact us at the email below &mdash; but since
-          Gainplate does not collect any personal information off-device, there is
-          nothing to delete beyond uninstalling the app from that child's device.
-        </p>
-
-        <p>
-          The App Store age rating for Gainplate is 4+ because the content is
-          non-objectionable &mdash; this is not an invitation for use by children
-          under 13, who should not be using apps that reference macro or
-          weight-based nutrition targets without adult supervision.
-        </p>
-
+        <h2 id="7-childrens-privacy">7. Children's privacy</h2>
+        <p>The app is not directed to children under 13 and is not designed to
+        attract them. If you are a parent or guardian and believe your child
+        under 13 has used the app, contact us at the email below and we will
+        help delete that install's analytics events (Section 5). All other
+        data is removed by uninstalling the app from that child's device.</p>
+        <p>The App Store age rating for Gainplate is 4+ because the content is
+        non-objectionable — this is not an invitation for use by children
+        under 13, who should not be using apps that reference macro or
+        weight-based nutrition targets without adult supervision.</p>
         <hr />
-
-        <h2>8. Security</h2>
-
-        <p>
-          Data stored on-device is protected by the standard iOS data-protection
-          class assigned to <code>UserDefaults</code>, which encrypts the value when the
-          device is locked. We use HTTPS (TLS 1.2+) for every third-party API
-          call.
-        </p>
-
+        <h2 id="8-security">8. Security</h2>
+        <p>Data stored on-device is protected by the standard iOS data-protection
+        class assigned to <code>UserDefaults</code>, which encrypts the value when the
+        device is locked. We use HTTPS (TLS 1.2+) for every third-party API
+        call.</p>
         <hr />
-
-        <h2>9. Changes to this policy</h2>
-
-        <p>
-          If the data-handling behavior of the app changes (e.g. we add
-          accounts, cloud sync, add a new outbound endpoint, activate the
-          aggregate-partner rollups in Section 3.5.2, or enter into a specific
-          grocery retailer partnership), this policy will be updated and the
-          version, effective date, and last-updated date at the top of this
-          document will change. Where the change is material &mdash; including any
-          new event category added to the PostHog catalog, any new category of
-          aggregate export, or any new partner category beyond grocery retailers
-          &mdash; the app's on-device disclosure will reflect it before the change
-          ships, and the Profile &rarr; App &rarr; Analytics opt-out toggle
-          (Section 3.5.3) will continue to govern all outbound analytics data
-          collection.
-        </p>
-
+        <h2 id="9-changes-to-this-policy">9. Changes to this policy</h2>
+        <p>If the data-handling behavior of the app changes (e.g. we add
+        accounts, cloud sync, add a new outbound endpoint, activate the
+        aggregate-partner rollups in Section 3.5.2, or enter into a specific
+        grocery retailer partnership), this policy will be updated and the
+        version, effective date, and last-updated date at the top of this
+        document will change. Where the change is material — including any
+        new event category added to the PostHog catalog, any new category of
+        aggregate export, or any new partner category beyond
+        grocery retailers — the app's on-device disclosure will reflect it
+        before the change ships, and the Profile → App → Analytics opt-out
+        toggle (Section 3.5.3) will continue to govern all outbound analytics
+        data collection.</p>
         <hr />
-
-        <h2>10. Contact</h2>
-
-        <p>
-          Privacy questions or requests:<br />
-          <strong><a href="mailto:feedback@gainplate.app">feedback@gainplate.app</a></strong>
-        </p>
-
-        <p>
-          Responses within a reasonable time &mdash; this is a solo-developer app, not
-          a support call center.
-        </p>
+        <h2 id="10-contact">10. Contact</h2>
+        <p>Privacy questions or requests:
+        <strong><a href="mailto:feedback@gainplate.app">feedback@gainplate.app</a></strong></p>
+        <p>Responses within a reasonable time — this is a solo-developer app, not
+        a support call center.</p>
       </article>
     </main>
 
